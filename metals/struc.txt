@@ -1,0 +1,10 @@
+metals
+|--browser_side
+|   |--index
+|
+|--server_side
+|   |--import data from api and save into sqlite3 database
+|       |-- data to be stored:
+            1. table for metal rates in usd, unit is toz
+            2. table for currency conversion rate from usd to 'currency'
+|   |--access data from database

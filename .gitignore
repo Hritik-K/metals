@@ -1,0 +1,3 @@
+metals_venv/
+test_metals/
+*.pyc
