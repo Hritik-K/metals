@@ -8,3 +8,20 @@ metals
             1. table for metal rates in usd, unit is toz
             2. table for currency conversion rate from usd to 'currency'
 |   |--access data from database
+
+
+Notes for metals project 
+The idea is to show prices data for metals only precious metals gold silver titanium etcetera 
+I'm using metals dot dev API free version so it provides lifetime data for the metals also respective conversion date rates for that date from dollars to other currencies So what I am trying to do is:
+Import data for above mentioned metals from time to time store that in an SQLite database
+And make a web app single page web app that will show the rates for different metals graphically and maybe changes the same graph the points can show whether it's on what date what the rates were
+
+For this functions that will be that I'll be using are
+#1 function to import data from Dev Metals Dev API. API.
+#2 function that processes the data and gives out a data frame 
+#3 a function that will take that data frame and make a graph 
+#4 on dash app that will make the single web page that will present the graphical data on that particular metal give user a choice to select which metal they want a date range that they want
+
+Divide these two two folders #1 and #2 in server side #3 and #4 on browse a side
+
+

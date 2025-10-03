@@ -1,3 +1,6 @@
+.gitignore
 metals_venv/
 test_metals/
 *.pyc
+*.env
+*.db

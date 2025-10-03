@@ -4,6 +4,8 @@ import pandas as pd
 import sqlite3
 
 class APIClient:
+    #this class should not be available to users
+    #functionality to check if data for particular dates is available or not is TO BE ADDED
 
     def __init__(self):
         self.base_url = config.base_url
@@ -15,13 +17,10 @@ class APIClient:
         saves it in the sqlite database
         parameters:
         start_date: str, start date in 'YYYY-MM-DD' format, e.g. - '2025-08-18
-        end_date: str, end date in 'YYYY-MM-DD' format not inclusive
+        end_date: str, end date in 'YYYY-MM-DD' format, not inclusive
         returns: bool, True if data is fetched successfully, False otherwise
         """
         endpoint='timeseries'
-        ## to remove
-        # currency='USD'
-        # unit='toz'
         url = (
             f'{self.base_url}/{endpoint}?'
             f'api_key={config.api_key}&'
@@ -45,6 +44,7 @@ class APIClient:
                 df_metals = pd.DataFrame.from_dict(metals, orient='index')
                 # Here you would typically save the data to a database
                 conn = sqlite3.connect('metals_data.db')
+                # create two tables named 'currencies' and 'metals', and if they exist append data to them
                 df_currencies.to_sql('currencies', conn, if_exists='append', index_label='date')
                 df_metals.to_sql('metals', conn, if_exists='append', index_label='date')
                 conn.close()
@@ -54,6 +54,7 @@ class APIClient:
         except Exception as e:
             error_message = config.error_codes.get(data.get('code'), 'An unknown error occurred.')
             print(f"Error fetching data: {error_message}")
+            print(e)
             return False
 
 
